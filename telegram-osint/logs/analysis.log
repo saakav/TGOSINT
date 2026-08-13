@@ -1,0 +1,67 @@
+2026-08-14 02:00:29,824 WARNING Analysis attempt 1/3 failed: offline
+2026-08-14 02:00:29,824 WARNING Analysis attempt 2/3 failed: offline
+2026-08-14 02:00:29,824 WARNING Analysis attempt 3/3 failed: offline
+2026-08-14 02:00:29,825 WARNING Analysis attempt 1/3 failed: В ответе модели не найден JSON-объект
+2026-08-14 02:00:50,797 WARNING Ollama request failed (attempt 1/3): <urlopen error [Errno 1] Operation not permitted>
+2026-08-14 02:00:51,804 WARNING Ollama request failed (attempt 2/3): <urlopen error [Errno 1] Operation not permitted>
+2026-08-14 02:00:53,809 WARNING Ollama request failed (attempt 3/3): <urlopen error [Errno 1] Operation not permitted>
+2026-08-14 02:00:53,809 WARNING Analysis attempt 1/3 failed: Не удалось подключиться к Ollama на localhost:11434. Проверьте, что Ollama запущен.
+2026-08-14 02:00:53,811 WARNING Ollama request failed (attempt 1/3): <urlopen error [Errno 1] Operation not permitted>
+2026-08-14 02:00:54,817 WARNING Ollama request failed (attempt 2/3): <urlopen error [Errno 1] Operation not permitted>
+2026-08-14 02:00:56,821 WARNING Ollama request failed (attempt 3/3): <urlopen error [Errno 1] Operation not permitted>
+2026-08-14 02:00:56,823 WARNING Analysis attempt 2/3 failed: Не удалось подключиться к Ollama на localhost:11434. Проверьте, что Ollama запущен.
+2026-08-14 02:00:56,824 WARNING Ollama request failed (attempt 1/3): <urlopen error [Errno 1] Operation not permitted>
+2026-08-14 02:00:57,830 WARNING Ollama request failed (attempt 2/3): <urlopen error [Errno 1] Operation not permitted>
+2026-08-14 02:00:59,832 WARNING Ollama request failed (attempt 3/3): <urlopen error [Errno 1] Operation not permitted>
+2026-08-14 02:00:59,833 WARNING Analysis attempt 3/3 failed: Не удалось подключиться к Ollama на localhost:11434. Проверьте, что Ollama запущен.
+2026-08-14 02:01:48,763 WARNING Analysis attempt 1/3 failed: offline
+2026-08-14 02:01:48,764 WARNING Analysis attempt 2/3 failed: offline
+2026-08-14 02:01:48,764 WARNING Analysis attempt 3/3 failed: offline
+2026-08-14 02:01:48,764 WARNING Analysis attempt 1/3 failed: В ответе модели не найден JSON-объект
+2026-08-14 02:02:21,733 WARNING Analysis attempt 1/3 failed: offline
+2026-08-14 02:02:21,733 WARNING Analysis attempt 2/3 failed: offline
+2026-08-14 02:02:21,733 WARNING Analysis attempt 3/3 failed: offline
+2026-08-14 02:02:21,734 WARNING Analysis attempt 1/3 failed: В ответе модели не найден JSON-объект
+2026-08-14 02:13:38,914 WARNING Первый ответ не прошёл JSON/schema validation: В ответе модели не найден JSON-объект
+2026-08-14 02:13:38,915 WARNING Ollama request failed (attempt 1/3): <urlopen error offline>
+2026-08-14 02:13:39,918 WARNING Ollama request failed (attempt 2/3): <urlopen error offline>
+2026-08-14 02:13:41,919 WARNING Ollama request failed (attempt 3/3): <urlopen error offline>
+2026-08-14 02:13:51,271 WARNING Первый ответ не прошёл JSON/schema validation: В ответе модели не найден JSON-объект
+2026-08-14 02:13:51,272 WARNING Ollama request failed (attempt 1/3): <urlopen error offline>
+2026-08-14 02:13:52,278 WARNING Ollama request failed (attempt 2/3): <urlopen error offline>
+2026-08-14 02:13:54,281 WARNING Ollama request failed (attempt 3/3): <urlopen error offline>
+2026-08-14 02:14:30,199 WARNING Первый ответ не прошёл JSON/schema validation: В ответе модели не найден JSON-объект
+2026-08-14 02:14:30,200 WARNING Ollama request failed (attempt 1/3): <urlopen error offline>
+2026-08-14 02:14:31,206 WARNING Ollama request failed (attempt 2/3): <urlopen error offline>
+2026-08-14 02:14:33,212 WARNING Ollama request failed (attempt 3/3): <urlopen error offline>
+2026-08-14 02:15:10,403 WARNING Первый ответ не прошёл JSON/schema validation: В ответе модели не найден JSON-объект
+2026-08-14 02:15:10,403 WARNING Ollama request failed (attempt 1/3): timed out
+2026-08-14 02:15:11,409 WARNING Ollama request failed (attempt 2/3): timed out
+2026-08-14 02:15:13,415 WARNING Ollama request failed (attempt 3/3): timed out
+2026-08-14 02:15:13,420 WARNING Ollama request failed (attempt 1/3): <urlopen error offline>
+2026-08-14 02:15:14,424 WARNING Ollama request failed (attempt 2/3): <urlopen error offline>
+2026-08-14 02:15:16,431 WARNING Ollama request failed (attempt 3/3): <urlopen error offline>
+2026-08-14 02:15:40,754 WARNING Первый ответ не прошёл JSON/schema validation: Некорректный JSON: Expecting ',' delimiter
+2026-08-14 02:15:40,755 WARNING Первый ответ не прошёл JSON/schema validation: В ответе модели не найден JSON-объект
+2026-08-14 02:15:40,756 WARNING Ollama request failed (attempt 1/3): timed out
+2026-08-14 02:15:41,762 WARNING Ollama request failed (attempt 2/3): timed out
+2026-08-14 02:15:43,767 WARNING Ollama request failed (attempt 3/3): timed out
+2026-08-14 02:15:43,770 WARNING Ollama request failed (attempt 1/3): <urlopen error offline>
+2026-08-14 02:15:44,776 WARNING Ollama request failed (attempt 2/3): <urlopen error offline>
+2026-08-14 02:15:46,782 WARNING Ollama request failed (attempt 3/3): <urlopen error offline>
+2026-08-14 02:23:57,343 WARNING Первый ответ не прошёл JSON/schema validation: Некорректный JSON: Expecting ',' delimiter
+2026-08-14 02:23:57,344 WARNING Первый ответ не прошёл JSON/schema validation: В ответе модели не найден JSON-объект
+2026-08-14 02:23:57,345 WARNING Ollama request failed (attempt 1/3): timed out
+2026-08-14 02:23:58,348 WARNING Ollama request failed (attempt 2/3): timed out
+2026-08-14 02:24:00,353 WARNING Ollama request failed (attempt 3/3): timed out
+2026-08-14 02:24:00,355 WARNING Ollama request failed (attempt 1/3): <urlopen error offline>
+2026-08-14 02:24:01,361 WARNING Ollama request failed (attempt 2/3): <urlopen error offline>
+2026-08-14 02:24:03,367 WARNING Ollama request failed (attempt 3/3): <urlopen error offline>
+2026-08-14 02:24:19,281 WARNING Первый ответ не прошёл JSON/schema validation: Некорректный JSON: Expecting ',' delimiter
+2026-08-14 02:24:19,282 WARNING Первый ответ не прошёл JSON/schema validation: В ответе модели не найден JSON-объект
+2026-08-14 02:24:19,282 WARNING Ollama request failed (attempt 1/3): timed out
+2026-08-14 02:24:20,288 WARNING Ollama request failed (attempt 2/3): timed out
+2026-08-14 02:24:22,290 WARNING Ollama request failed (attempt 3/3): timed out
+2026-08-14 02:24:22,293 WARNING Ollama request failed (attempt 1/3): <urlopen error offline>
+2026-08-14 02:24:23,299 WARNING Ollama request failed (attempt 2/3): <urlopen error offline>
+2026-08-14 02:24:25,303 WARNING Ollama request failed (attempt 3/3): <urlopen error offline>

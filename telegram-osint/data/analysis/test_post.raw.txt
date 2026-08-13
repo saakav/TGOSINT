@@ -1,0 +1,24 @@
+{
+  "importance": 4,
+  "entities": {
+    "organizations": [
+      {"name": "МИД Молдовы"},
+      {"name": "Российское посольство"}
+    ]
+  },
+  "events": [
+    {
+      "text": "МИД Молдовы отозвало посла из России для консультаций после падения БПЛА на территории республики 9 августа.",
+      "status": "fact_in_corpus"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Российский посол заявил, что молдавские власти обвиняют Россию без доказательств.",
+      "source_position": "reported",
+      "confidence": "medium"
+    }
+  ],
+  "contradictions": [],
+  "needs_verification": true
+}

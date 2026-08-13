@@ -1,0 +1,22 @@
+{
+  "ollama": {
+    "base_url": "http://localhost:11434",
+    "model": "ministral-3:3b-instruct-2512-q4_K_M",
+    "temperature": 0.1,
+    "timeout": 180,
+    "transport_retries": 2,
+    "validation_retries": 1
+  },
+
+  "telegram": {
+    "request_timeout": 30,
+    "max_posts_per_channel_test": 10
+  },
+
+  "analysis": {
+    "max_post_chars": 12000,
+    "chunk_chars": 6000,
+    "synthesis_chars": 9000,
+    "save_raw": true
+  }
+}

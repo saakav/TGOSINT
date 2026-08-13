@@ -1,0 +1,60 @@
+{
+  "importance": 3,
+  "events": [
+    {
+      "text": "Посол государства X заявил, что власти государства Y не предоставили доказательств своих обвинений.",
+      "status": "reported"
+    }
+  ],
+  "claims": [],
+  "contradictions": [],
+  "entities": {
+    "persons": [],
+    "organizations": [
+      {
+        "name": "Министерство иностранных дел государства X",
+        "entity_type": "government_body",
+        "mention_status": "explicit",
+        "confidence": "medium"
+      },
+      {
+        "name": "Глава министерства (государства X)",
+        "entity_type": "person",
+        "mention_status": "inferred",
+        "confidence": "medium"
+      }
+    ],
+    "locations": [
+      {
+        "name": "государство X",
+        "entity_type": "state",
+        "mention_status": "explicit",
+        "confidence": "medium"
+      },
+      {
+        "name": "государство Y",
+        "entity_type": "state",
+        "mention_status": "explicit",
+        "confidence": "medium"
+      }
+    ],
+    "other": []
+  },
+  "entity_relations": [
+    {
+      "from": "Министерство иностранных дел государства X",
+      "to": "государство X",
+      "relation": "works_for",
+      "source": "explicit",
+      "confidence": "medium"
+    },
+    {
+      "from": "Глава министерства (государства X)",
+      "to": "Министерство иностранных дел государства X",
+      "relation": "represents",
+      "source": "inferred",
+      "confidence": "low"
+    }
+  ],
+  "needs_verification": true
+}
