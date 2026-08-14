@@ -129,3 +129,11 @@
 2026-08-14 00:02:17,038 WARNING Ollama request failed (attempt 1/3): <urlopen error offline>
 2026-08-14 00:02:18,038 WARNING Ollama request failed (attempt 2/3): <urlopen error offline>
 2026-08-14 00:02:20,039 WARNING Ollama request failed (attempt 3/3): <urlopen error offline>
+2026-08-14 00:30:42,733 WARNING Первый ответ не прошёл JSON/schema validation: Некорректный JSON: Expecting ',' delimiter
+2026-08-14 00:30:42,734 WARNING Первый ответ не прошёл JSON/schema validation: В ответе модели не найден JSON-объект
+2026-08-14 00:30:42,735 WARNING Ollama request failed (attempt 1/3): timed out
+2026-08-14 00:30:43,736 WARNING Ollama request failed (attempt 2/3): timed out
+2026-08-14 00:30:45,736 WARNING Ollama request failed (attempt 3/3): timed out
+2026-08-14 00:30:45,737 WARNING Ollama request failed (attempt 1/3): <urlopen error offline>
+2026-08-14 00:30:46,738 WARNING Ollama request failed (attempt 2/3): <urlopen error offline>
+2026-08-14 00:30:48,738 WARNING Ollama request failed (attempt 3/3): <urlopen error offline>
