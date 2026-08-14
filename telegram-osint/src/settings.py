@@ -16,9 +16,17 @@ class OllamaSettings(BaseModel):
     validation_retries: int = Field(default=1, ge=0, le=1)
 
 
+class WebCollectorSettings(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    request_timeout: int = Field(default=30, ge=1, le=300)
+    retries: int = Field(default=2, ge=0, le=5)
+    backoff_factor: float = Field(default=1.5, ge=1.0, le=10.0)
+    request_delay: float = Field(default=1.0, ge=0.0, le=60.0)
+    user_agent: str = Field(default="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+
+
 class TelegramSettings(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    request_timeout: int = Field(default=30, ge=1)
     max_posts_per_channel_test: int = Field(default=10, ge=1)
 
 
@@ -33,6 +41,7 @@ class AnalysisSettings(BaseModel):
 class Settings(BaseModel):
     model_config = ConfigDict(extra="forbid")
     ollama: OllamaSettings
+    web_collector: WebCollectorSettings = WebCollectorSettings()
     telegram: TelegramSettings = TelegramSettings()
     analysis: AnalysisSettings = AnalysisSettings()
 
