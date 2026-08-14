@@ -300,17 +300,102 @@ class AtomicAndCollectorTests(unittest.TestCase):
                 with self.assertRaises(OSError): atomic_write_text(target, "new")
             self.assertEqual(target.read_text(encoding="utf-8"), "old")
 
-    def test_collector_uses_configured_timeout_without_network(self):
-        settings = load_settings()
-        fake_client = MagicMock()
-        fake_client.start = MagicMock(return_value=None)
-        fake_client.disconnect = MagicMock(return_value=None)
-        async def start(): pass
-        async def disconnect(): pass
-        fake_client.start = start; fake_client.disconnect = disconnect
-        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"TELEGRAM_API_ID": "1", "TELEGRAM_API_HASH": "hash"}, clear=False), patch("src.collector.TelegramClient", return_value=fake_client) as client, patch("src.collector.read_channels", return_value=[]), patch("src.collector.STATE_DIR", Path(directory)):
-            self.assertEqual(asyncio.run(collect(settings)), 0)
-        self.assertEqual(client.call_args.kwargs["timeout"], settings.telegram.request_timeout)
+
+class WebCollectorUnitTests(unittest.TestCase):
+    """Unit tests for web-based collector without network access."""
+
+    def setUp(self):
+        self.settings = load_settings()
+
+    def test_clean_html_preserves_newlines_and_emoji(self):
+        from src.collector import _clean_html
+        html = "Hello<br>World 😀<br>Test"
+        result = _clean_html(html)
+        self.assertIn("Hello", result)
+        self.assertIn("World 😀", result)
+        self.assertIn("\n", result)
+
+    def test_clean_html_removes_tags(self):
+        from src.collector import _clean_html
+        html = "<b>Bold</b> <i>Italic</i> <a href='link'>Text</a>"
+        result = _clean_html(html)
+        self.assertEqual(result, "Bold Italic Text")
+
+    def test_extract_posts_empty_html(self):
+        from src.collector import _extract_posts_from_html
+        posts = _extract_posts_from_html("", "test_channel")
+        self.assertEqual(posts, [])
+
+    def test_extract_posts_no_messages(self):
+        from src.collector import _extract_posts_from_html
+        html = "<html><body><div>No messages here</div></body></html>"
+        posts = _extract_posts_from_html(html, "test_channel")
+        self.assertEqual(posts, [])
+
+    def test_has_next_page_false(self):
+        from src.collector import _has_next_page
+        self.assertFalse(_has_next_page("<html></html>"))
+        self.assertFalse(_has_next_page(""))
+
+    def test_get_next_offset_none(self):
+        from src.collector import _get_next_offset
+        self.assertIsNone(_get_next_offset("<html></html>"))
+        self.assertIsNone(_get_next_offset(""))
+
+    def test_safe_channel(self):
+        from src.collector import _safe_channel
+        self.assertEqual(_safe_channel("test_channel"), "test_channel")
+        self.assertEqual(_safe_channel("test@channel!"), "test_channel_")
+        self.assertEqual(_safe_channel("канал_123"), "канал_123")
+
+    @patch("src.collector._fetch_url")
+    def test_collect_dry_run_does_not_save(self, mock_fetch):
+        from src.collector import collect
+        # Mock HTML response with a message
+        mock_html = '''
+        <html>
+        <div class="tgme_widget_message" data-post="test/1">
+            <time datetime="2024-01-15T10:00:00Z"></time>
+            <div class="tgme_widget_message_text">Test message</div>
+        </div>
+        </html>
+        '''
+        mock_fetch.return_value = (200, mock_html)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            channels_file = Path(tmpdir) / "channels.txt"
+            channels_file.write_text("test\n")
+            with patch("src.collector.CONFIG_DIR", Path(tmpdir)), \
+                 patch("src.collector.read_channels", return_value=["test"]), \
+                 patch("src.collector.STATE_DIR", Path(tmpdir) / "state"):
+                saved = collect(self.settings, channel_filter="test", dry_run=True)
+                self.assertEqual(saved, 1)
+                # Verify no files were created in the global data directories
+                from src.paths import RAW_DIR, POSTS_DIR
+                self.assertEqual(list(RAW_DIR.rglob("*")), [])
+                self.assertEqual(list(POSTS_DIR.rglob("*")), [])
+
+    @patch("src.collector._fetch_url")
+    def test_collect_handles_404(self, mock_fetch):
+        from src.collector import collect
+        mock_fetch.return_value = (404, "")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with patch("src.collector.read_channels", return_value=["nonexistent"]), \
+                 patch("src.collector.STATE_DIR", Path(tmpdir) / "state"):
+                saved = collect(self.settings, channel_filter="nonexistent")
+                self.assertEqual(saved, 0)
+
+    @patch("src.collector._fetch_url")
+    def test_collect_handles_network_error(self, mock_fetch):
+        from src.collector import collect
+        mock_fetch.return_value = (0, "")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with patch("src.collector.read_channels", return_value=["error_channel"]), \
+                 patch("src.collector.STATE_DIR", Path(tmpdir) / "state"):
+                saved = collect(self.settings, channel_filter="error_channel")
+                self.assertEqual(saved, 0)
 
 
 if __name__ == "__main__":
